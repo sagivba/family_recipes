@@ -10,7 +10,7 @@ permalink: /ingredients/
   <p>חומרי גלם, תבלינים, טכניקות, תסיסות, נתחים, כלים ועקרונות בישול שמופיעים סביב המתכונים המשפחתיים.</p>
 
   {% assign ingredients_sorted = site.ingredients | sort: "title" %}
-  {% assign top_groups = "חומרי גלם|תבלינים ותערובות|רטבים וממרחים|כבישה ותסיסה|טכניקות ובסיסים|בשר, דגים ונתחים|כלים ומכשירים|עקרונות בישול|אחר" | split: "|" %}
+  {% assign top_groups = "חומרי גלם|עשבי תיבול|תבלינים ותערובות|רטבים וממרחים|כבישה ותסיסה|טכניקות ובסיסים|בשר, דגים ונתחים|כלים ומכשירים|עקרונות בישול|אחר" | split: "|" %}
 
   {% for top_group in top_groups %}
     {% capture group_cards %}{% endcapture %}
@@ -51,6 +51,21 @@ permalink: /ingredients/
           {% assign group_count = group_count | plus: 1 %}
         {% endunless %}
       {% endif %}
+
+      {% for alias in ingredient.index_aliases %}
+        {% if alias.category == top_group %}
+          {% unless seen_urls contains unique_key %}
+            {% capture group_cards %}
+              {{ group_cards }}
+              <article class="ingredient-card">
+                <h3><a href="{{ ingredient.url | relative_url }}">{{ alias.title }}</a></h3>
+              </article>
+            {% endcapture %}
+            {% assign seen_urls = seen_urls | append: ingredient.url | append: "|" %}
+            {% assign group_count = group_count | plus: 1 %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
     {% endfor %}
 
     {% if group_count > 0 %}
@@ -59,6 +74,8 @@ permalink: /ingredients/
 
         {% if top_group == "חומרי גלם" %}
           <p>רכיבי בסיס שחוזרים במתכונים ודורשים בחירה, השריה, הכנה או שימוש נכון.</p>
+        {% elsif top_group == "עשבי תיבול" %}
+          <p>עלים וצמחים ריחניים שמשמשים טריים או מיובשים במטבח.</p>
         {% elsif top_group == "תבלינים ותערובות" %}
           <p>תבלינים, עשבי תיבול ותערובות שמוסיפים טעם וריח למנות.</p>
         {% elsif top_group == "רטבים וממרחים" %}

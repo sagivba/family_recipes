@@ -2,7 +2,7 @@
 layout: ingredient
 title: "ריחן / בזיליקום"
 type: ingredient
-category: תבלינים ותערובות
+category: עשבי תיבול
 subcategory: עשבי תיבול
 origin: "תימן / ים תיכוני"
 source_recipe_files:
