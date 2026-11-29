@@ -1,13 +1,10 @@
 ---
-layout: default
+layout: ingredients
 title: מזווה הידע
 permalink: /ingredients/
 ---
 
 <div class="ingredients-index" dir="rtl">
-  <h1>{{ page.title }}</h1>
-  {% include share.html %}
-
   <p>חומרי גלם, תבלינים, טכניקות, תסיסות, נתחים, כלים ועקרונות בישול שמופיעים סביב המתכונים המשפחתיים.</p>
 
   {% assign ingredients_sorted = site.ingredients | sort: "title" %}
