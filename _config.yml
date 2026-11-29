@@ -11,6 +11,7 @@ remote_theme: "mmistakes/minimal-mistakes"
 locale: he
 lang: he
 direction: rtl
+timezone: Asia/Jerusalem
 
 google_analytics: G-VM0RV3BHEM
 
